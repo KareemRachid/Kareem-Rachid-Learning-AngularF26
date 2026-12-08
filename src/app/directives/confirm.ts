@@ -1,5 +1,6 @@
-import { Directive, input, output } from '@angular/core';
-
+import { Directive, input, output, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 @Directive({
   selector: '[appConfirm]',
   host: {
@@ -12,10 +13,17 @@ export class Confirm {
   });
 
   confirmed = output<void>();
+  private dialog = inject(MatDialog);
 
   askConfirmation() {
-    if (window.confirm(this.question())) {
-      this.confirmed.emit();
-    }
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      data: { message: this.question() }
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.confirmed.emit();
+      }
+    });
   }
 }

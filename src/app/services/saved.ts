@@ -1,11 +1,11 @@
-import { Injectable, signal, effect } from '@angular/core';
-
+import { Injectable, signal, effect, inject } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Injectable({
   providedIn: 'root'
 })
 export class SavedService {
   private readonly storageKey = 'playermanager.saved';
-
+  private snackBar = inject(MatSnackBar);
   private savedSignal = signal<string[]>(this.loadSaved());
 
   savedIds = this.savedSignal.asReadonly();
@@ -49,10 +49,16 @@ export class SavedService {
   }
 
   toggle(id: string) {
+    const wasSaved = this.isSaved(id);
     this.savedSignal.update(ids =>
       ids.includes(id)
         ? ids.filter(savedId => savedId !== id)
         : [...ids, id]
+    );
+    this.snackBar.open(
+    wasSaved ? 'Player unsaved successfully' : 'Player saved successfully',
+    'Close',
+    { duration: 3000 }
     );
   }
 

@@ -383,3 +383,18 @@ Roboto typography, and automatic light and dark mode.
 | Material Icon (mat-icon) | View, edit and remove player actions |
 | Material Progress Spinner (mat-spinner) | Player list loading state |
 | Material List (mat-nav-list) | Saved Players page |
+
+### Pagination
+
+The application uses client-side pagination with Angular Material's
+mat-paginator because TheSportsDB API returns the entire player roster
+in a single request.
+
+Angular signals track the current page index and page size.
+A computed signal uses slice() to display the appropriate players.
+
+Users can select 5, 10, or 20 players per page.
+The paginator displays the total number of available players.
+
+When a player is removed, the page index is adjusted if necessary
+to prevent displaying an empty page.

@@ -9,6 +9,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { Player as PlayerModel, PlayerApiResponse } from '../player';
 import { APP_CONFIG } from '../config/app-config';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,7 @@ import { APP_CONFIG } from '../config/app-config';
 export class Player {
   private config = inject(APP_CONFIG);
   private http = inject(HttpClient);
+  private snackBar = inject(MatSnackBar);
 
   private readonly storageKey = 'playermanager.customPlayers';
 
@@ -114,6 +116,9 @@ export class Player {
       ...list,
       newPlayer
     ]);
+    this.snackBar.open('Player added successfully', 'Close', {
+      duration: 3000
+  } );
   }
 
   updatePlayer(id: string, updatedPlayer: PlayerModel) {
@@ -124,6 +129,9 @@ export class Player {
         )
       );
     } else {
+      this.snackBar.open('Player updated successfully', 'Close', {
+        duration: 3000
+      });
       this.apiPlayers.update(list =>
         list.map(player =>
           player.idPlayer === id ? updatedPlayer : player
@@ -140,5 +148,9 @@ export class Player {
     this.apiPlayers.update(list =>
       list.filter(player => player.idPlayer !== id)
     );
+
+    this.snackBar.open('Player removed successfully', 'Close', {
+      duration: 3000
+    });
   }
 }
