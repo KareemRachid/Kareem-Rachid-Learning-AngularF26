@@ -363,3 +363,13 @@ Build the application:
 ## Version
 
 0.8.0
+
+## Angular Material
+
+Primary colour: #EF0107
+
+I chose Arsenal red because it represents Arsenal Football Club
+and fits the football player roster application's theme.
+
+The application uses a custom Material 3 colour palette,
+Roboto typography, and automatic light and dark mode.
