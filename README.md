@@ -398,3 +398,43 @@ The paginator displays the total number of available players.
 
 When a player is removed, the page index is adjusted if necessary
 to prevent displaying an empty page.
+
+## Responsive Navigation
+
+The application uses Angular Material Toolbar and Sidenav
+for responsive navigation.
+
+BreakpointObserver and Breakpoints.Handset detect mobile
+screen sizes, while toSignal converts the result into
+a reactive signal.
+
+Desktop users see navigation links in the toolbar.
+Mobile users access the same links through a hamburger
+menu. Selecting a navigation link closes the sidenav.
+
+### Desktop View
+
+![Desktop Navigation](screenshots/desktop-navigation.png)
+
+### Mobile View
+
+![Mobile Navigation](screenshots/mobile-navigation.png)
+
+## Bonus: Player Search Autocomplete
+
+The application uses Angular Material Autocomplete
+to retrieve player suggestions from TheSportsDB API.
+
+Search input is debounced by 300 milliseconds, and
+requests require at least two characters.
+
+Angular httpResource cancels outdated requests when
+the debounced search term changes, preventing older
+responses from replacing newer results.
+
+Selecting a suggestion opens the player's details
+page and clears the search field.
+
+### Network Request Cancellation
+
+![Request Cancellation](screenshots/autocomplete-cancellation.png)

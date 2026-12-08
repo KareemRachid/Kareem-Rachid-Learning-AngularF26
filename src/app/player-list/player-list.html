@@ -1,5 +1,36 @@
 <h2>Player List</h2>
+<mat-form-field appearance="outline">
+  <mat-label>Search Players</mat-label>
 
+  <input
+    matInput
+    placeholder="Enter player name"
+    [value]="searchTerm()"
+    (input)="searchTerm.set($any($event.target).value)"
+    [matAutocomplete]="auto"
+  />
+
+  <mat-hint>Enter at least 2 characters</mat-hint>
+
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    (optionSelected)="selectPlayer($event.option.value)"
+  >
+    @if (searchResource.isLoading()) {
+      <mat-option disabled>Searching players...</mat-option>
+    } @else {
+      @for (player of suggestions(); track player.idPlayer) {
+        <mat-option [value]="player">
+          {{ player.strPlayer }} — {{ player.strTeam }}
+        </mat-option>
+      }
+
+      @if (debouncedSearch().trim().length >= 2 && suggestions().length === 0) {
+        <mat-option disabled>No players found</mat-option>
+      }
+    }
+  </mat-autocomplete>
+</mat-form-field>
 <p>Custom players are saved locally. Changes to API players are session only.</p>
 @if (loading()) {
 <mat-spinner diameter="40" aria-label="Loading Arsenal players"></mat-spinner>
@@ -12,7 +43,7 @@
 
   @if (players().length > 0) {
     <div class="player-list">
-      @for (player of players(); track player.idPlayer) {
+      @for (player of pagedPlayers(); track player.idPlayer) {
         <app-player-list-item
           [player]="player"
           highlightColor="var(--mat-sys-primary-container)"
@@ -20,6 +51,16 @@
         />
       }
     </div>
+    <mat-paginator
+  [length]="players().length"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="handlePageEvent($event)"
+  aria-label="Select player list page"
+  showFirstLastButtons
+>
+</mat-paginator>
   } @else {
     <p>No players available.</p>
   }

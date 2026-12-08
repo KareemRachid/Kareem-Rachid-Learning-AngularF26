@@ -23,6 +23,7 @@ export class Player {
 
   private apiPlayers = signal<PlayerModel[]>([]);
   private customPlayers = signal<PlayerModel[]>(this.loadCustomPlayers());
+  private searchedPlayers = signal<Record<string, PlayerModel>>({});
 
   players = computed(() => [
     ...this.apiPlayers(),
@@ -105,11 +106,18 @@ export class Player {
     });
   }
 
-  getPlayer(id: string) {
-    return this.players().find(
-      player => player.idPlayer === id
-    );
-  }
+  cacheSearchPlayer(player: PlayerModel) {
+  this.searchedPlayers.update(players => ({
+    ...players,
+    [player.idPlayer]: player
+  }));
+}
+
+getPlayer(id: string) {
+  return this.players().find(
+    player => player.idPlayer === id
+  ) ?? this.searchedPlayers()[id];
+}
 
   addPlayer(newPlayer: PlayerModel) {
     this.customPlayers.update(list => [
@@ -122,23 +130,24 @@ export class Player {
   }
 
   updatePlayer(id: string, updatedPlayer: PlayerModel) {
-    if (this.customPlayers().some(player => player.idPlayer === id)) {
-      this.customPlayers.update(list =>
-        list.map(player =>
-          player.idPlayer === id ? updatedPlayer : player
-        )
-      );
-    } else {
-      this.snackBar.open('Player updated successfully', 'Close', {
-        duration: 3000
-      });
-      this.apiPlayers.update(list =>
-        list.map(player =>
-          player.idPlayer === id ? updatedPlayer : player
-        )
-      );
-    }
+  if (this.customPlayers().some(player => player.idPlayer === id)) {
+    this.customPlayers.update(list =>
+      list.map(player =>
+        player.idPlayer === id ? updatedPlayer : player
+      )
+    );
+  } else {
+    this.apiPlayers.update(list =>
+      list.map(player =>
+        player.idPlayer === id ? updatedPlayer : player
+      )
+    );
   }
+
+  this.snackBar.open('Player updated successfully', 'Close', {
+    duration: 3000
+  });
+}
 
   removePlayer(id: string) {
     this.customPlayers.update(list =>

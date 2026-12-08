@@ -28,11 +28,11 @@ export class PlayerDetail implements OnInit, OnDestroy {
   private openedPlayerName = 'Unknown Player';
 
   selectedPlayer = computed(() => {
-    const playerId = this.id();
+  const playerId = this.id();
 
-    return this.playerService.players().find(
-      player => player.idPlayer === playerId
-    );
+  return playerId
+    ? this.playerService.getPlayer(playerId)
+    : undefined;
   });
 
   ngOnInit(): void {
