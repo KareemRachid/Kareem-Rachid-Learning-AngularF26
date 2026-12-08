@@ -1,4 +1,4 @@
-# MAD307 - Assignment 9
+# MAD307 - Assignment 10
 
 ## Project Overview
 
@@ -362,7 +362,7 @@ Build the application:
 
 ## Version
 
-0.8.0
+0.9.0
 
 ## Angular Material
 
@@ -373,3 +373,13 @@ and fits the football player roster application's theme.
 
 The application uses a custom Material 3 colour palette,
 Roboto typography, and automatic light and dark mode.
+
+### Material Components
+
+| Component | Location |
+|---|---|
+| Material Card (mat-card) | Player list item |
+| Material Button (matButton) | Player actions and Add/Edit form |
+| Material Icon (mat-icon) | View, edit and remove player actions |
+| Material Progress Spinner (mat-spinner) | Player list loading state |
+| Material List (mat-nav-list) | Saved Players page |
