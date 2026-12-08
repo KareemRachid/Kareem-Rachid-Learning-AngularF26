@@ -1,19 +1,25 @@
-
-# MAD307 - Assignment 8
+# MAD307 - Assignment 9
 
 ## Project Overview
 
 This project is an Angular football player roster application using TheSportsDB API.
 
 Users can:
+
 - View football players.
 - View individual player details.
 - Add new players.
 - Edit existing players.
 - Remove players.
 - Navigate between pages using Angular routing.
+- Save and unsave players.
+- View saved players.
+- Enable or disable player highlighting.
+- Keep manually added players after refreshing the browser.
 
-Assignment 8 adds built-in pipes, custom pipes, lazy loading, lifecycle hooks, and automatic input focus.
+Assignment 8 introduced built-in pipes, custom pipes, lazy loading, lifecycle hooks, and automatic input focus.
+
+Assignment 9 introduces attribute directives, confirmation dialogs, localStorage, directive composition, and persistent manually added players.
 
 ## API
 
@@ -27,9 +33,9 @@ https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id=133604
 
 The API returns JSON containing a player array with player names, positions, teams, and images.
 
-## Part 1 - Built-in Pipes
+## Assignment 8 - Part 1 - Built-in Pipes
 
-Three Angular built-in pipes are used in the Player List component.
+Three Angular built-in pipes are used in the Player List Item component.
 
 ### UpperCasePipe
 
@@ -55,7 +61,7 @@ Example:
 
 `today | date:'mediumDate'`
 
-## Part 2 - Custom Pipes
+## Assignment 8 - Part 2 - Custom Pipes
 
 Two custom pipes were generated using the Angular CLI.
 
@@ -98,7 +104,7 @@ Examples:
 
 Both custom pipes use the @Pipe decorator, implement PipeTransform, and retain the default pure behavior.
 
-## Part 3 - Lazy Loading
+## Assignment 8 - Part 3 - Lazy Loading
 
 The application uses loadComponent with dynamic import() for route components.
 
@@ -154,7 +160,7 @@ The player-detail component also loaded successfully.
 
 This confirmed that Angular was loading the route dynamically.
 
-## Part 4 - Lifecycle Hooks
+## Assignment 8 - Part 4 - Lifecycle Hooks
 
 The Player Detail component implements OnInit and OnDestroy.
 
@@ -172,7 +178,7 @@ When the user leaves the detail page, ngOnDestroy calculates the time spent on t
 
 The duration is rounded to whole seconds.
 
-Actual console results:
+Actual console results from Assignment 8:
 
 `[lifecycle] opened: Albert Stuivenberg`
 
@@ -200,7 +206,7 @@ Navigating away from the Player Detail route causes Angular to destroy the detai
 
 This triggers ngOnDestroy and allows the application to log how long the user spent viewing the player.
 
-## Going Further - afterNextRender and viewChild
+## Assignment 8 - Going Further
 
 The Player Form uses viewChild to reference the Player Name input.
 
@@ -212,13 +218,107 @@ This belongs in afterNextRender instead of ngOnInit because focusing the input r
 
 The functionality works on both Add Player and Edit Player forms.
 
+## Assignment 9 - Part 1 - Attribute Directive
+
+The Highlight directive was generated using the Angular CLI.
+
+The directive uses the appHighlight attribute selector and changes the background color when the user hovers over an element.
+
+The directive uses:
+
+- Signal inputs.
+- Signal-based state.
+- Host event bindings.
+- Host style bindings.
+- A default highlight color.
+
+The mouseenter and mouseleave events update the hovered signal.
+
+The directive is used in the Player List Item and Player Detail components.
+
+## Assignment 9 - Part 2 - Confirmation Directive
+
+The Confirm directive protects the Remove Player button from accidental deletion.
+
+The directive uses the appConfirm attribute selector and accepts a custom confirmation message through a signal input.
+
+When the user clicks the button, a browser confirmation dialog appears.
+
+If the user confirms, the directive emits the confirmed output and removes the player.
+
+If the user cancels, the player remains unchanged.
+
+The existing player service removal method is used.
+
+## Assignment 9 - Part 3 - Saved Players
+
+The SavedService manages saved player IDs using Angular signals.
+
+The service provides:
+
+- A read-only signal containing saved player IDs.
+- A toggle method to save or unsave players.
+- An isSaved method to check whether a player is saved.
+
+The Player Detail page contains a Save Player or Unsave Player button depending on the player's saved state.
+
+The Saved Players page uses a computed signal to display saved players from the player service.
+
+Each saved player links to their detail page.
+
+Unavailable player IDs are skipped, and a friendly message is displayed when no saved players are available.
+
+The Saved Players route is lazy-loaded using loadComponent.
+
+## User Preference
+
+The PreferencesService manages the user's highlight preference.
+
+The navigation bar contains a button that enables or disables highlighting.
+
+The preference is stored in localStorage and restored when the application reloads.
+
+## localStorage
+
+The application stores saved player IDs, the user's highlight preference, and manually added players in localStorage so they remain available after refreshing the browser. Angular effects automatically update the stored values, and storage operations use try/catch for error handling. Player data retrieved from the API is never stored in localStorage.
+
+The following storage keys are used:
+
+| Key | Purpose |
+|---|---|
+| playermanager.saved | Saved player IDs |
+| playermanager.highlight | Highlight preference |
+| playermanager.customPlayers | Manually added players |
+
+## Assignment 9 - Going Further - Directive Composition
+
+The Player List Item component uses hostDirectives to compose the Highlight directive.
+
+The appHighlight input is exposed under the new name highlightColor.
+
+The Player List component passes a custom highlight color through this input.
+
+This allows the component to reuse the directive without directly applying the appHighlight attribute inside its template.
+
+## Assignment 9 - Bonus
+
+Manually added players are stored separately from API players using Angular signals.
+
+A computed signal combines both player collections for display.
+
+Manually added players are stored in localStorage and restored when the application reloads.
+
+Adding, editing, and deleting manually added players updates the stored collection.
+
+API players continue to be retrieved from TheSportsDB API. Changes to API players remain temporary and are reset when the application refreshes.
+
 ## Testing
 
-The following features were implemented:
+Assignment 8 features:
 
 - Built-in pipes.
 - Two custom pipes.
-- Custom pipe parameter.
+- Custom pipe parameters.
 - Pipe chaining.
 - Missing-value handling.
 - Lazy-loaded routes.
@@ -227,7 +327,20 @@ The following features were implemented:
 - Time tracking on player details.
 - Automatic input focus.
 
-The Angular production build completed successfully.
+The Assignment 8 production build completed successfully.
+
+Assignment 9 features to verify:
+
+- Player card highlighting.
+- Delete confirmation and cancellation.
+- Saving and unsaving players.
+- Saved Players navigation.
+- Saved player persistence.
+- Highlight preference persistence.
+- Directive composition.
+- Manually added player persistence.
+- Persistent editing and deletion of manually added players.
+- API player data is not stored in localStorage.
 
 ## Running the Application
 
@@ -249,8 +362,4 @@ Build the application:
 
 ## Version
 
-0.7.0
-
-## localStorage
-
-The application stores saved player IDs and the user's highlight preference in localStorage so they remain available after refreshing the browser. Player data retrieved from the API is never stored in localStorage.
+0.8.0

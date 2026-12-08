@@ -1,8 +1,12 @@
+import { TestBed } from '@angular/core/testing';
 import { Confirm } from './confirm';
 
 describe('Confirm', () => {
   it('should create an instance', () => {
-    const directive = new Confirm();
+    const directive = TestBed.runInInjectionContext(
+      () => new Confirm()
+    );
+
     expect(directive).toBeTruthy();
   });
 });
