@@ -14,10 +14,20 @@ import {
 import {
   FormBuilder,
   ReactiveFormsModule,
-  Validators
+  Validators,
+  FormControl,
+  FormGroupDirective,
+  NgForm
 } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { ErrorStateMatcher } from '@angular/material/core';
+
+
 import { Player as PlayerService } from '../services/player';
 import { Player } from '../player';
 
@@ -26,9 +36,33 @@ import {
   nameTeamValidator
 } from '../validators/player-validators';
 
+class TeamErrorStateMatcher implements ErrorStateMatcher {
+  isErrorState(
+    control: FormControl | null,
+    form: FormGroupDirective | NgForm | null
+  ): boolean {
+    const interacted = control?.touched || form?.submitted;
+
+    return !!(
+      interacted &&
+      (
+        control?.invalid ||
+        control?.parent?.hasError('sameNameTeam') 
+      )
+    );
+  }
+  }
+
 @Component({
   selector: 'app-player-form',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule
+  ],
   templateUrl: './player-form.html',
   styleUrl: './player-form.css'
 })
@@ -38,6 +72,9 @@ export class PlayerForm implements OnInit, OnDestroy {
   private fb = inject(FormBuilder);
   private playerService = inject(PlayerService);
   private router = inject(Router);
+
+  teamErrorMatcher = new TeamErrorStateMatcher();
+
 
   playerNameInput =
     viewChild<ElementRef<HTMLInputElement>>('playerNameInput');
