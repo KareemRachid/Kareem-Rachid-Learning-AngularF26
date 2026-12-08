@@ -2,10 +2,11 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Player } from '../services/player';
 import { SavedService } from '../services/saved';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-saved-players',
-  imports: [RouterLink],
+  imports: [RouterLink, MatListModule],
   templateUrl: './saved-players.html',
   styleUrl: './saved-players.css'
 })

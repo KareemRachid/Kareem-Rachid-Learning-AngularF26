@@ -5,15 +5,13 @@
 } @else if (savedPlayers().length > 0) {
   <p>Total Saved Players: {{ savedPlayers().length }}</p>
 
-  <ul>
-    @for (player of savedPlayers(); track player.idPlayer) {
-      <li>
-        <a [routerLink]="['/players', player.idPlayer]">
-          {{ player.strPlayer }}
-        </a>
-      </li>
-    }
-  </ul>
+  <mat-nav-list aria-label="Saved players">
+  @for (player of savedPlayers(); track player.idPlayer) {
+    <a mat-list-item [routerLink]="['/players', player.idPlayer]">
+      {{ player.strPlayer }}
+    </a>
+  }
+</mat-nav-list>
 } @else {
   <p>You haven't saved any available players yet.</p>
 }

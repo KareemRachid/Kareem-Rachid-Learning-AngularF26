@@ -6,7 +6,9 @@ import { PlayerNamePipe } from '../pipes/player-name-pipe';
 import { PlayerPositionPipe } from '../pipes/player-position-pipe';
 import { Highlight } from '../directives/highlight';
 import { Confirm } from '../directives/confirm';
-
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 export interface PlayerEvent {
   id: string;
   action: 'opened' | 'favourited';
@@ -20,7 +22,10 @@ export interface PlayerEvent {
     DatePipe,
     PlayerNamePipe,
     PlayerPositionPipe,
-    Confirm
+    Confirm,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule
   ],
   hostDirectives: [
     {

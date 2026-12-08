@@ -5,9 +5,10 @@ import {
   PlayerEvent
 } from '../player-list-item/player-list-item';
 import { Player as PlayerService } from '../services/player';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
-  imports: [PlayerListItem],
+  imports: [PlayerListItem, MatProgressSpinnerModule],
   selector: 'app-player-list',
   styleUrl: './player-list.css',
   templateUrl: './player-list.html'

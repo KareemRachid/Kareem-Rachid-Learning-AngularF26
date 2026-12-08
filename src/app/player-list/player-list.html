@@ -1,10 +1,10 @@
 <h2>Player List</h2>
 
-<p>Changes are saved in this session only. Refreshing will restore API data.</p>
-
+<p>Custom players are saved locally. Changes to API players are session only.</p>
 @if (loading()) {
-  <p>Loading Arsenal players...</p>
-} @else if (error()) {
+<mat-spinner diameter="40" aria-label="Loading Arsenal players"></mat-spinner>
+<p>Loading Arsenal players...</p>}
+ @else if (error()) {
   <p role="alert">{{ error() }}</p>
 } @else {
   <p>Total Players: {{ players().length }}</p>
@@ -15,7 +15,7 @@
       @for (player of players(); track player.idPlayer) {
         <app-player-list-item
           [player]="player"
-          highlightColor="#e0f2fe"
+          highlightColor="var(--mat-sys-primary-container)"
           (playerEvent)="handlePlayerEvent($event)"
         />
       }
