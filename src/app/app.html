@@ -1,43 +1,72 @@
-<header>
-  <h1>Player Management System</h1>
+<mat-toolbar>
+  @if (isHandset()) {
+    <button
+      matIconButton
+      aria-label="Open navigation menu"
+      (click)="drawer.toggle()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
 
-  <nav>
-    <a routerLink="/players">Players</a> |
+  <span>Player Management System</span>
 
-    <a routerLink="/players/add">Add Player</a> |
+  <span class="toolbar-spacer"></span>
 
-    <a routerLink="/saved">Saved Players</a> |
+  @if (!isHandset()) {
+    <a matButton routerLink="/players">Players</a>
+    <a matButton routerLink="/players/add">Add Player</a>
+    <a matButton routerLink="/saved">Saved Players</a>
 
-    <button type="button" (click)="toggleEditing()">
+    <button matButton (click)="toggleEditing()">
       {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
     </button>
 
-    <button
-      type="button"
-      (click)="preferences.toggleHighlight()"
-    >
-      {{
-        preferences.highlightEnabled()
-          ? 'Disable Highlight'
-          : 'Enable Highlight'
-      }}
+    <button matButton (click)="preferences.toggleHighlight()">
+      {{ preferences.highlightEnabled() ? 'Disable Highlight' : 'Enable Highlight' }}
     </button>
+  }
 
-    @if (loadingService.isLoading()) {
-      <span role="status" aria-live="polite">
-        | Loading...
-      </span>
-    }
-  </nav>
-</header>
+  @if (loadingService.isLoading()) {
+    <span role="status" aria-live="polite">Loading...</span>
+  }
+</mat-toolbar>
 
+<mat-sidenav-container class="sidenav-container">
+
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list aria-label="Mobile navigation">
+
+      <a mat-list-item routerLink="/players" (click)="drawer.close()">
+        Players
+      </a>
+
+      <a mat-list-item routerLink="/players/add" (click)="drawer.close()">
+        Add Player
+      </a>
+
+      <a mat-list-item routerLink="/saved" (click)="drawer.close()">
+        Saved Players
+      </a>
+
+      <button mat-list-item (click)="toggleEditing(); drawer.close()">
+        {{ editGuard.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+
+      <button mat-list-item (click)="preferences.toggleHighlight(); drawer.close()">
+        {{ preferences.highlightEnabled() ? 'Disable Highlight' : 'Enable Highlight' }}
+      </button>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
 <hr>
 
 @if (errorService.error(); as message) {
   <div
     role="alert"
-    style="padding: 12px; border: 1px solid red; margin-bottom: 15px;"
-  >
+  style="padding: 12px; border: 1px solid var(--mat-sys-error); margin-bottom: 15px;"  >
     <strong>Error:</strong> {{ message }}
 
     <button type="button" (click)="dismissError()">
@@ -47,3 +76,5 @@
 }
 
 <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

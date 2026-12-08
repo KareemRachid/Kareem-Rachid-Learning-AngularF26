@@ -44,3 +44,44 @@ h1 {
     font-size: 24px;
   }
 }
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+mat-toolbar {
+  background-color: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  gap: 8px;
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 64px;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.sidenav-container {
+  flex: 1;
+}
+
+mat-sidenav {
+  width: 260px;
+}
+
+mat-sidenav-content {
+  padding: 16px;
+}
+
+@media (max-width: 600px) {
+  mat-toolbar {
+    font-size: 16px;
+  }
+
+  mat-sidenav-content {
+    padding: 8px;
+  }
+}
